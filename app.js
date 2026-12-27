@@ -21,7 +21,20 @@ function look() { // всё, что зависит от языка и темы
   mini(); document.dispatchEvent(new CustomEvent('look', { detail: { lang, night } })); window.LOOK = { lang, night };
 }
 for (const b of $$('[data-lang]')) b.onclick = () => { lang = b.dataset.lang; save('lgs-lang', lang); look(); };
-$('#theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; save('lgs-theme', root.dataset.theme); look(); };
+// тема меняется волной слева направо, как в самой программе: старый вид держит снимок, новый проявляется мягким краем
+let goal = root.dataset.theme, wave = 0;
+$('#theme').onclick = async () => {
+  goal = goal === 'dark' ? 'light' : 'dark'; save('lgs-theme', goal); const my = ++wave, paint = () => { root.dataset.theme = goal; look(); };
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return paint();
+  const seen = $$('[data-s]').filter(e => { const r = e.getBoundingClientRect(); return r.bottom > -200 && r.top < innerHeight + 200; }); // снимки другой темы загружаем заранее, иначе мигнут посреди волны
+  await Promise.race([Promise.all(seen.map(e => { const i = new Image(); i.src = `img/${e.dataset.s}-${lang}-${goal === 'dark' ? 'n' : 'd'}.webp`; return i.decode().catch(() => {}); })), new Promise(r => setTimeout(r, 900))]); if (my !== wave) return;
+  root.classList.add('wave');
+  try {
+    const v = document.startViewTransition(paint); await v.ready;
+    root.animate({ maskPosition: ['100% 0', '0% 0'], webkitMaskPosition: ['100% 0', '0% 0'] }, { duration: 1000, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'both', pseudoElement: '::view-transition-new(root)' }); await v.finished;
+  } catch {} // вкладку спрятали или нажали ещё раз: тема всё равно сменилась
+  if (my === wave) root.classList.remove('wave');
+};
 
 // ---------- просьбы словами ----------
 const SAID = { blue: ['Перекрасил в синий.', 'Перефарбував у синій.', 'It’s blue now.'], price: ['Цена 1 499 грн, скидку пересчитал.', 'Ціна 1 499 грн, знижку перерахував.', 'Price is 1,499 UAH, discount recalculated.'], timer: ['Таймер убрал.', 'Таймер прибрав.', 'Timer removed.'], head: ['Заголовок поменял.', 'Заголовок змінив.', 'Headline changed.'], undo: ['Вернул как было.', 'Повернув як було.', 'Back to how it was.'] };

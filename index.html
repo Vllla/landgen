@@ -35,7 +35,7 @@ header .in{display:flex;align-items:center;gap:22px;height:64px}
 nav{display:flex;gap:4px;margin-left:12px}nav a{text-decoration:none;padding:8px 12px;border-radius:9px;font-size:16px;white-space:nowrap}nav a:hover{background:#ffffff21}
 .set{margin-left:auto;display:flex;gap:10px;align-items:center}.lg{display:flex;background:#00000038;border-radius:11px;padding:3px}
 .lg button{border:0;background:none;min-width:46px;height:38px;border-radius:8px;font-size:14px;font-weight:500;color:#fff}.lg [aria-pressed=true]{background:#fff;color:#0b4c42;font-weight:700}
-.th{width:44px;height:44px;border:0;border-radius:11px;background:#00000038;display:grid;place-items:center;color:#fff}.th svg{width:21px;height:21px}[data-theme=dark] .sun,[data-theme=light] .moon{display:none}
+.th{width:44px;height:44px;border:0;border-radius:11px;background:#00000038;display:grid;place-items:center;color:#fff}.th svg{width:21px;height:21px}[data-theme=light] .sun,[data-theme=dark] .moon{display:none}
 /* первый экран */
 .hero{background:var(--hero);color:#fff;padding-bottom:56px;overflow:clip}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;min-height:min(calc(100svh - 64px),760px)}
@@ -85,6 +85,8 @@ dialog{border:0;padding:0;background:none;max-width:min(1360px,96vw);max-height:
 #way{background:var(--fade)}.view{top:64px;height:40svh;z-index:2;margin-inline:calc(-1*max(5vw,18px));background:linear-gradient(180deg,var(--fade) 88%,transparent)}.way li{min-height:62svh;align-content:start;padding-top:14px}.way{gap:0}:root{--fade:#dff5ec}[data-theme=dark]{--fade:#122a25}
 .pair{display:block}.pair .shot+.shot{margin-top:26px!important}.sts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.end img{justify-self:start;width:110px;order:-1}}
 @media(max-width:480px){header .in{gap:10px}.logo b{display:none}.lg button{min-width:44px}.mini{grid-template-columns:1fr .72fr}.mini .tm span{padding:5px 7px;font-size:13px}}
+html.wave *{transition:none!important}html.wave::view-transition-group(root),html.wave::view-transition-old(root),html.wave::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.wave::view-transition-new(root){-webkit-mask:linear-gradient(90deg,#000 45.45%,#0000 54.55%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 45.45%,#0000 54.55%) 100% 0/220% 100% no-repeat}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
 <header><div class="in"><a class="logo" href="#top"><img src="logo.svg" alt="" width="36" height="36"><b translate="no">LandGen</b></a>
@@ -130,7 +132,7 @@ dialog{border:0;padding:0;background:none;max-width:min(1360px,96vw);max-height:
 <div><dt data-t="o2h">Готовые сообщения</dt><dd data-t="o2">Заявка принята, не дозвонился, посылка ждёт. Имя, товар и накладная подставляются сами, остаётся отправить в Viber или Telegram.</dd></div>
 <div><dt data-t="o3h">Новая почта</dt><dd data-t="o3">Город и отделение берутся из справочника почты, накладная создаётся из заявки. Статус посылки обновляется сам.</dd></div>
 <div><dt data-t="o4h">Склад</dt><dd data-t="o4">Отправил, и штука списалась. Вернулась целой, и она снова на полке. Программа подскажет, на сколько дней хватит и сколько заказать.</dd></div>
-<div><dt data-t="o5h">Настоящие отзывы</dt><dd data-t="o5">Личную ссылку получает только тот, кто забрал посылку. На страницу отзыв попадает, когда ты его одобришь.</dd></div>
+<div><dt data-t="o5h">Заявки не теряются</dt><dd data-t="o5">Ноутбук выключен, а заявка всё равно придёт в Telegram. Программа заберёт её, как только ты её откроешь.</dd></div>
 <div><dt data-t="o6h">Напоминания и Excel</dt><dd data-t="o6">Программа подскажет, кому перезвонить и чья посылка лежит на почте. Все заявки можно выгрузить таблицей.</dd></div>
 </dl><p class="note" data-t="demo">Имена, телефоны и суммы на снимках придуманы для примера.</p></div></section>
 
@@ -156,11 +158,11 @@ dialog{border:0;padding:0;background:none;max-width:min(1360px,96vw);max-height:
 </dl>
 <div class="faq" id="faq"><h2 data-t="fH">Вопросы</h2><div>
 <details open><summary data-t="f1h">Нужно ли уметь программировать?</summary><p data-t="f1">Нет. Всё делается мышкой или обычными словами. Сложные места, вроде подключения Telegram, расписаны по шагам прямо в программе.</p></details>
-<details><summary data-t="f2h">Что нужно для работы?</summary><p data-t="f2">Компьютер с Windows и браузер Chrome. Программа собрана и проверена на ноутбуке с 8 ГБ памяти без видеокарты. Чтобы выкладывать страницы и принимать заявки, понадобится бесплатный аккаунт Cloudflare.</p></details>
+<details><summary data-t="f2h">Что нужно для работы?</summary><p data-t="f2">Компьютер с Windows 10 или 11. Программа собрана и проверена на ноутбуке с 8 ГБ памяти без видеокарты. Чтобы выкладывать страницы и принимать заявки, понадобится бесплатный аккаунт Cloudflare.</p></details>
 <details><summary data-t="f3h">Придёт ли заявка, если ноутбук выключен?</summary><p data-t="f3">Да. Её примет Cloudflare и сразу отправит в Telegram. Когда включишь ноутбук, программа заберёт всё, что накопилось.</p></details>
 <details><summary data-t="f4h">Обязателен ли искусственный интеллект?</summary><p data-t="f4">Нет. Вопросы, правки словами и оценка работают без него. С бесплатным ключом Gemini программа ещё напишет тексты, прочитает сложные сайты и сверит фото.</p></details>
 <details><summary data-t="f5h">На каких языках страницы?</summary><p data-t="f5">На украинском с переключателем на русский. Сама программа говорит на русском, украинском и английском, днём и ночью.</p></details>
-<details><summary data-t="f6h">Можно ли продать готовый лендинг?</summary><p data-t="f6">Да. Кнопка «Для продажи» собирает архив и убирает из него твои контакты, пиксели, отзывы и данные покупателей.</p></details>
+<details><summary data-t="f6h">Можно ли продать готовый лендинг?</summary><p data-t="f6">Да. Кнопка «Для продажи» собирает архив и убирает из него твои контакты, пиксели и данные продавца.</p></details>
 </div></div></div></section>
 </main>
 <footer><div class="in"><div class="end"><div><h2 data-t="eH">Три слоя, одна программа</h2><div class="acts"><button class="btn" data-get><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg><span data-t="get">Скачать для Windows</span></button><a class="btn two" id="ask" hidden data-t="eGo">Написать нам</a></div><p class="soon" role="status" data-t="soon" hidden>Установщик скоро появится здесь.</p></div><img src="logo.svg" alt=""></div>
