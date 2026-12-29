@@ -1,11 +1,11 @@
 // Языки, день и ночь, снимки, просьбы словами. Контакт вписать сюда: тогда внизу появится кнопка «Написать нам»
 const CONTACT = ''; // например https://t.me/имя
-// Установщик: положить файл рядом и вписать имя, например LandGen-setup.exe. Пока пусто, кнопка «Скачать» отвечает, что он скоро будет
-const DOWNLOAD = '';
+// Установщик лежит в «Releases» на GitHub. Адрес всегда ведёт на последний выпуск, поэтому имя файла в новых выпусках не менять
+const DOWNLOAD = 'https://github.com/Vllla/landgen/releases/latest/download/LandGen-Setup.exe';
 {
 const root = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], N = { uk: 0, en: 1 }, W = window.WORDS;
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} }, load = k => { try { return localStorage.getItem(k); } catch { return null; } };
-const ru = { title: document.title, desc: $('meta[name=description]').content };
+const ru = { title: document.title, desc: $('meta[name=description]').content, pcOnly: 'LandGen работает на компьютере с Windows 10 или 11. Открой этот сайт на нём и скачай оттуда.' };
 for (const [a, get] of [['t', e => e.textContent], ['ta', e => e.getAttribute('aria-label')], ['tl', e => e.alt]]) for (const e of $$(`[data-${a}]`)) ru[e.dataset[a]] ??= get(e);
 const t = k => lang === 'ru' ? ru[k] : W[k]?.[N[lang]] ?? ru[k];
 let lang = new URLSearchParams(location.search).get('lang') || load('lgs-lang') || (navigator.languages || []).map(x => x.slice(0, 2)).find(x => ['ru', 'uk', 'en'].includes(x)) || 'en'; if (!['ru', 'uk', 'en'].includes(lang)) lang = 'ru';
@@ -48,7 +48,8 @@ $('#chips').onclick = e => { const c = e.target.closest('button')?.dataset.c; if
 
 // ---------- снимок крупно ----------
 const big = $('#big'); document.addEventListener('click', e => { const s = e.target.closest('.shot'); if (s) { const i = s.querySelector('img'); big.firstChild.src = i.src; big.firstChild.alt = i.alt; big.showModal(); } else if (big.open) big.close(); });
-for (const b of $$('[data-get]')) b.onclick = () => { if (!DOWNLOAD) { b.closest('.acts').nextElementSibling.hidden = false; return; } const a = document.createElement('a'); a.href = DOWNLOAD; a.download = ''; a.click(); };
+// с телефона и Mac файл не нужен: говорим, что программа для Windows
+for (const b of $$('[data-get]')) b.onclick = () => { const p = b.closest('.acts').nextElementSibling, pc = /Windows NT/.test(navigator.userAgent); p.dataset.t = pc ? 'got' : 'pcOnly'; p.textContent = t(p.dataset.t); p.hidden = false; if (pc) { const a = document.createElement('a'); a.href = DOWNLOAD; a.click(); } };
 if (CONTACT) { const a = $('#ask'); a.href = CONTACT; a.hidden = false; }
 look();
 }
