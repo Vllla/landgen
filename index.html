@@ -10,11 +10,11 @@
 <style>
 :root{color-scheme:light;--ink:#10201c;--soft:#47605a;--line:#10201c26;--head:#0b5f52;
 --foot:linear-gradient(160deg,#0c6b5c,#0a5a4d 55%,#08463c);--hero:radial-gradient(640px 600px at 76% 46%,#2fc79b,#2fc79b00),linear-gradient(160deg,#0c6b5c,#0a5a4d 55%,#08463c);
---way:linear-gradient(180deg,#d6f3e8,#eefaf5);--page:linear-gradient(180deg,#ffffff,#f4faf7);--orders:linear-gradient(180deg,#ffd169,#ffbd3f);--money:linear-gradient(180deg,#ff8c77,#ff7159);--calm:linear-gradient(180deg,#e2f6ee,#cfeee2);
+--way:linear-gradient(180deg,#d6f3e8,#eefaf5);--page:linear-gradient(180deg,#ffffff,#f4faf7);--ads:linear-gradient(180deg,#d9d4fb,#c3bcf5);--orders:linear-gradient(180deg,#ffd169,#ffbd3f);--money:linear-gradient(180deg,#ff8c77,#ff7159);--calm:linear-gradient(180deg,#e2f6ee,#cfeee2);
 --card:#fff;--edge:#cfe3dc;--lift:0 30px 60px -20px #0a322b66;--a:#0d7a67;--on:#fff}
 [data-theme=dark]{color-scheme:dark;--ink:#ecf4f1;--soft:#b3c7c0;--line:#ffffff2b;--head:#0d2f29;
 --foot:linear-gradient(160deg,#0f3a33,#0b2823 55%,#081c18);--hero:radial-gradient(640px 600px at 76% 46%,#1c7f69,#1c7f6900),linear-gradient(160deg,#0f3a33,#0b2823 55%,#081c18);
---way:linear-gradient(180deg,#122c27,#0e201c);--page:linear-gradient(180deg,#1d3d36,#142a25);--orders:linear-gradient(170deg,#8c6010,#553a08 45%,#35240a);--money:linear-gradient(170deg,#8c3425,#592017 45%,#351410);--calm:linear-gradient(180deg,#16332d,#0e211d);
+--way:linear-gradient(180deg,#122c27,#0e201c);--page:linear-gradient(180deg,#1d3d36,#142a25);--ads:linear-gradient(170deg,#4a3a86,#2f2559 45%,#1d1738);--orders:linear-gradient(170deg,#8c6010,#553a08 45%,#35240a);--money:linear-gradient(170deg,#8c3425,#592017 45%,#351410);--calm:linear-gradient(180deg,#16332d,#0e211d);
 --card:#1b332d;--edge:#ffffff2e;--lift:0 30px 60px -18px #000000b3;--a:#27957f;--on:#fff}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--head);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
@@ -62,7 +62,7 @@ nav{display:flex;gap:4px;margin-left:12px}nav a{text-decoration:none;padding:8px
 .one{margin-bottom:clamp(44px,5vw,70px)}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px 44px;margin:0}dl div{border-top:2px solid var(--ink);padding-top:14px}
 dt{font:700 20px/1.25 Geologica,"Golos Text",sans-serif}dd{margin:7px 0 0}
-#data dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}#page{background:var(--page)}#orders{background:var(--orders)}#money{background:var(--money)}#styles{background:var(--calm)}#data{background:var(--page)}
+#data dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}#page{background:var(--page)}#ads{background:var(--ads)}#orders{background:var(--orders)}#money{background:var(--money)}#styles{background:var(--calm)}#data{background:var(--page)}
 /* просьба словами */
 .say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-bottom:clamp(48px,6vw,84px)}
 .say p{margin:12px 0 20px}.chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{min-height:46px;border-radius:12px;border:1.5px solid var(--a);background:var(--card);padding:8px 16px;font-weight:500}.chips button:hover{background:var(--a);color:#fff}.chips .un{border-color:var(--line);color:var(--soft)}
@@ -90,7 +90,7 @@ html.wave::view-transition-new(root){-webkit-mask:linear-gradient(90deg,#000 45.
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
 <header><div class="in"><a class="logo" href="#top"><img src="logo.svg" alt="" width="36" height="36"><b translate="no">LandGen</b></a>
-<nav><a href="#way" data-t="nWay">Путь товара</a><a href="#page" data-t="nPage">Страница</a><a href="#orders" data-t="nOrders">Заявки</a><a href="#money" data-t="nMoney">Прибыль</a><a href="#styles" data-t="nStyles">Стили</a><a href="#faq" data-t="nFaq">Вопросы</a></nav>
+<nav><a href="#way" data-t="nWay">Путь товара</a><a href="#page" data-t="nPage">Страница</a><a href="#ads" data-t="nAds">Реклама</a><a href="#orders" data-t="nOrders">Заявки</a><a href="#money" data-t="nMoney">Прибыль</a><a href="#styles" data-t="nStyles">Стили</a><a href="#faq" data-t="nFaq">Вопросы</a></nav>
 <div class="set"><div class="lg" role="group" aria-label="Язык" data-ta="aLang"><button data-lang="ru" aria-pressed="true">РУС</button><button data-lang="uk" aria-pressed="false">УКР</button><button data-lang="en" aria-pressed="false">ENG</button></div>
 <button class="th" id="theme" aria-label="Сменить тему: день или ночь" data-ta="aTheme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button></div></div></header>
 <main id="top">
@@ -125,6 +125,17 @@ html.wave::view-transition-new(root){-webkit-mask:linear-gradient(90deg,#000 45.
 <div><dt data-t="p9h">Ссылка или свой домен</dt><dd data-t="p9">Страница выкладывается на бесплатный адрес Cloudflare или на твой домен. Готовый сайт можно забрать папкой.</dd></div>
 </dl></div></section>
 
+<section class="layer" id="ads"><div class="in"><div class="top"><h2 data-t="aH">Реклама от идеи до запуска</h2><p data-t="aP">Ролики, тексты и картинки делаются в той же программе, где лежит страница товара.</p></div>
+<div class="pair"><button class="shot"><img data-s="creo" src="img/creo-ru-d.webp" width="1360" height="850" loading="lazy" alt="Готовые креативы" data-tl="iCreo"></button><button class="shot"><img data-s="kit" src="img/kit-ru-d.webp" width="1360" height="850" loading="lazy" alt="Реклама под ключ" data-tl="iKit"></button></div>
+<dl>
+<div><dt data-t="a1h">Рекламный ролик</dt><dd data-t="a1">Выбери фото и свои видео, напиши, каким должен быть ролик. Программа предложит сценарий и соберёт вертикальное видео с надписями и ценой.</dd></div>
+<div><dt data-t="a2h">Озвучка</dt><dd data-t="a2">Четыре диктора на выбор с бесплатным ключом Gemini или твой голос, записанный на телефон.</dd></div>
+<div><dt data-t="a3h">Что снимать</dt><dd data-t="a3">Готовые сценарии, подсказки под твой товар и разбор чужого ролика: программа берёт из него только идею и темп.</dd></div>
+<div><dt data-t="r1h">Реклама под ключ</dt><dd data-t="r1">Тексты объявлений, картинки 1:1, 4:5 и 9:16, видео и ссылка с меткой собираются в одну папку. Перед запуском программа проверит, всё ли готово.</dd></div>
+<div><dt data-t="a4h">Помощник запуска</dt><dd data-t="a4">Пять коротких шагов, и кампания в Facebook готова. Она создаётся выключенной: включаешь её только ты. Автовыключатели следят, чтобы реклама не потратила лишнего.</dd></div>
+<div><dt data-t="a5h">Запуск по шагам</dt><dd data-t="a5">Хочешь сделать руками: курс для Facebook и TikTok, на каждом шаге схема экрана и готовые строки.</dd></div>
+</dl></div></section>
+
 <section class="layer" id="orders"><div class="in"><div class="top"><h2 data-t="oH">Заявки в своей CRM</h2><p data-t="oP">Новые, недозвон, отправленные: каждая заявка в своей папке, и можно завести свои. В карточке лежат адрес, накладная, заметки и вся история.</p></div>
 <div class="one"><button class="shot"><img data-s="board" src="img/board-ru-d.webp" width="1360" height="850" loading="lazy" alt="Заявки по папкам" data-tl="iBoard"></button></div>
 <div class="pair"><button class="shot"><img data-s="sms" src="img/sms-ru-d.webp" width="1360" height="850" loading="lazy" alt="Сообщения покупателям" data-tl="iSms"></button><button class="shot"><img data-s="skl" src="img/skl-ru-d.webp" width="1360" height="850" loading="lazy" alt="Склад" data-tl="iStock"></button></div>
@@ -138,9 +149,9 @@ html.wave::view-transition-new(root){-webkit-mask:linear-gradient(90deg,#000 45.
 </dl><p class="note" data-t="demo">Имена, телефоны и суммы на снимках придуманы для примера.</p></div></section>
 
 <section class="layer" id="money"><div class="in"><div class="top"><h2 data-t="mH">Прибыль после всех расходов</h2><p data-t="mP">Программа не подставляет средние по рынку. Считает только из твоих цен, твоих расходов и твоих посылок.</p></div>
-<div class="pair back"><button class="shot"><img data-s="stat" src="img/stat-ru-d.webp" width="1360" height="850" loading="lazy" alt="Прибыль за месяц" data-tl="iStat"></button><button class="shot"><img data-s="kit" src="img/kit-ru-d.webp" width="1360" height="850" loading="lazy" alt="Реклама под ключ" data-tl="iKit"></button></div>
+<div class="pair back"><button class="shot"><img data-s="stat" src="img/stat-ru-d.webp" width="1360" height="850" loading="lazy" alt="Прибыль за месяц" data-tl="iStat"></button><button class="shot"><img data-s="ana" src="img/ana-ru-d.webp" width="1360" height="850" loading="lazy" alt="Аналитика рекламы" data-tl="iAna"></button></div>
 <dl>
-<div><dt data-t="r1h">Реклама под ключ</dt><dd data-t="r1">Тексты объявлений, картинки 1:1, 4:5 и 9:16, видео и ссылка с меткой собираются в одну папку. Перед запуском программа проверит, всё ли готово.</dd></div>
+<div><dt data-t="r7h">Что делать сейчас</dt><dd data-t="r7">Аналитика за 7 дней подсказывает у каждой рекламы: выключить, подождать или добавить денег.</dd></div>
 <div><dt data-t="r2h">Расходы Facebook</dt><dd data-t="r2">Подтягиваются из рекламного кабинета раз в час, только для чтения. Расходы TikTok вписываешь сам.</dd></div>
 <div><dt data-t="r3h">Что окупается</dt><dd data-t="r3">Прибыль по каждой странице, рекламе и дню. Рядом цена заявки и граница, до которой реклама ещё в плюсе.</dd></div>
 <div><dt data-t="r4h">Деньги в пути</dt><dd data-t="r4">Прогноз, сколько получишь, когда доедут все посылки. Строится по твоей истории, от 10 законченных посылок.</dd></div>
@@ -168,7 +179,7 @@ html.wave::view-transition-new(root){-webkit-mask:linear-gradient(90deg,#000 45.
 </div></div></div></section>
 </main>
 <footer><div class="in"><div class="end"><div><h2 data-t="eH">Три слоя, одна программа</h2><div class="acts"><button class="btn" data-get><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg><span data-t="get">Скачать для Windows</span></button><a class="btn two" id="ask" hidden data-t="eGo">Написать нам</a></div><p class="soon" role="status" data-t="got" hidden>Файл скачивается. Открой его, и LandGen поставится меньше чем за минуту. Если Windows покажет синее окно, нажми «Подробнее», потом «Выполнить в любом случае»: у программы пока нет платной цифровой подписи.</p><p class="fit" data-t="fit">Windows 10 и 11 · 77 МБ · права администратора не нужны</p></div><img src="logo.svg" alt=""></div>
-<div class="low"><a class="logo" href="#top"><img src="logo.svg" alt="" width="36" height="36"><b translate="no">LandGen</b></a><a href="#page" data-t="nPage">Страница</a><a href="#orders" data-t="nOrders">Заявки</a><a href="#money" data-t="nMoney">Прибыль</a><a href="#styles" data-t="nStyles">Стили</a><a href="#faq" data-t="nFaq">Вопросы</a></div></div></footer>
+<div class="low"><a class="logo" href="#top"><img src="logo.svg" alt="" width="36" height="36"><b translate="no">LandGen</b></a><a href="#page" data-t="nPage">Страница</a><a href="#ads" data-t="nAds">Реклама</a><a href="#orders" data-t="nOrders">Заявки</a><a href="#money" data-t="nMoney">Прибыль</a><a href="#styles" data-t="nStyles">Стили</a><a href="#faq" data-t="nFaq">Вопросы</a></div></div></footer>
 <dialog id="big"><img alt=""></dialog>
 <script src="i18n.js"></script><script src="app.js"></script><script src="scene.js"></script>
 </body></html>
